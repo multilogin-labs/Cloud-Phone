@@ -1,0 +1,8 @@
+typing:
+  min_interval: 0.03
+  max_interval: 0.08
+scroll:
+  min_duration_ms: 700
+  max_duration_ms: 1200
+touch:
+  center_bias: 0.5

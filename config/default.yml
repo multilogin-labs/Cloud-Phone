@@ -1,0 +1,20 @@
+provider: multilogin
+driver_mode: auto
+behavior_profile: balanced
+
+multilogin:
+  api_base_url: "https://api.multilogin.com"
+  api_token_env: "MULTILOGIN_API_TOKEN"
+  profile_id: ""
+
+timeouts:
+  connect_seconds: 40
+  element_wait_seconds: 20
+
+selector_policy:
+  strict_first: true
+  fallback_enabled: true
+
+safety:
+  actions_per_minute: 42
+  max_retries_per_action: 3

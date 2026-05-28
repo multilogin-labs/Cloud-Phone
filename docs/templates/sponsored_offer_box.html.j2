@@ -1,0 +1,11 @@
+<aside class="sponsored-offer" aria-label="Sponsored offer">
+  <h3>Sponsored Offer: {{ brand.name }} {{ brand.product }}</h3>
+  <p>{{ offer.highlight }}</p>
+  <p>
+    <strong>Promo Codes:</strong>
+    {% for code in offer.promo_codes %}
+      <code>{{ code }}</code>{% if not loop.last %}, {% endif %}
+    {% endfor %}
+  </p>
+  <p><a href="{{ tracked_url }}">{{ offer.cta_primary }}</a></p>
+</aside>

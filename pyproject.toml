@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-phone-ecosystem"
+version = "0.1.0"
+description = "Polymorphic mobile automation framework for cloud Android phones."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0.1",
+  "jinja2>=3.1.4",
+]
+
+[tool.setuptools]
+packages = [
+  "core",
+  "core.sdk",
+  "core.device",
+  "core.drivers",
+  "core.utils",
+  "core.telemetry",
+  "validator",
+  "validator.checks",
+  "validator.report",
+  "flows",
+  "flows.base",
+  "flows.common",
+  "flows.tiktok",
+  "flows.state",
+  "scripts",
+]

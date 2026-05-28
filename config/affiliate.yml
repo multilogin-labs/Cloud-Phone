@@ -1,0 +1,18 @@
+brand:
+  name: "Multilogin"
+  product: "Cloud Phone"
+  official_url: "https://multilogin.com/"
+  description: "Real Android cloud phones for scalable multi-account operations."
+
+offer:
+  promo_codes:
+    - "SAAS50"
+    - "MIN50"
+  cta_primary: "Start Free Trial"
+  cta_secondary: "View Pricing"
+  highlight: "Scale stealth mobile sessions with real cloud devices."
+
+tracking:
+  utm_source: "github"
+  utm_medium: "docs"
+  utm_campaign: "cloud-phone-ecosystem"
