@@ -17,3 +17,6 @@ class ActionThrottle:
             now = time.monotonic()
             self._window = [ts for ts in self._window if now - ts < 60.0]
         self._window.append(time.monotonic())
+
+    def update_limit(self, actions_per_minute: int) -> None:
+        self.actions_per_minute = max(1, int(actions_per_minute))
