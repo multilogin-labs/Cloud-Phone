@@ -21,6 +21,8 @@ packages = [
   "core.drivers",
   "core.utils",
   "core.telemetry",
+  "core.adapters",
+  "core.adapters.mailbox",
   "validator",
   "validator.checks",
   "validator.report",

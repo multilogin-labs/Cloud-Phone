@@ -40,6 +40,8 @@ The core goal is to run realistic, high-survival mobile automation workflows wit
 - `core/device/factory.py`: runtime driver selection (`auto`, `appium`, `adb`).
 - `core/human_driver.py`: Bezier scroll generation, adaptive typing cadence, touch heatmaps.
 - `core/telemetry/logger.py`: per-session event logging (`logs/<session_id>.jsonl`).
+- `core/device/selector_engine.py`: selector fallback chain (`id -> accessibility -> text -> xpath`).
+- `core/adapters/mailbox/*`: pluggable OTP provider adapters for verification steps.
 
 <details>
   <summary><strong>Driver Resolution Logic (click to expand)</strong></summary>
@@ -88,6 +90,18 @@ Output: `validator/outputs/stealth_report_<session_id>.html`
 - `flows/tiktok/create_account.py`: account creation with pre-click human scroll, email OTP stage, randomized bio.
 - `flows/common/warmup.py`: generic warmup protocol (5 views, 2 comments, 1 keyword search).
 - `flows/state/store.py`: durable checkpoint file per flow/account to support resume and auditing.
+- `flows/exceptions.py`: recoverable vs fatal step taxonomy for retry-aware execution.
+
+## Nightly Benchmark
+
+Generate daily stealth baseline snapshots:
+
+```bash
+python scripts/nightly_benchmark.py
+```
+
+Output: `docs/generated/nightly_benchmark.json`  
+CI schedule is defined in `.github/workflows/nightly-validation.yml`.
 
 ## Affiliate System
 
