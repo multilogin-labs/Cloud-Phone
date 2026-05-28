@@ -22,24 +22,39 @@ class ElementBounds:
 class HumanDriver:
     """Generates non-deterministic motion and typing profiles."""
 
-    def __init__(self, seed: int | None = None):
+    def __init__(
+        self,
+        seed: int | None = None,
+        typing_min_interval: float = 0.04,
+        typing_max_interval: float = 0.12,
+        touch_center_bias: float = 0.6,
+        scroll_min_duration_ms: int = 900,
+        scroll_max_duration_ms: int = 1400,
+    ):
         self._rng = random.Random(seed)
+        self.typing_min_interval = typing_min_interval
+        self.typing_max_interval = typing_max_interval
+        self.touch_center_bias = touch_center_bias
+        self.scroll_min_duration_ms = scroll_min_duration_ms
+        self.scroll_max_duration_ms = scroll_max_duration_ms
 
     def random_touch_point(self, bounds: ElementBounds) -> tuple[int, int]:
         # Heatmap: favor center without locking to exact midpoint.
         center_x = bounds.left + bounds.width / 2
         center_y = bounds.top + bounds.height / 2
-        x = int(self._rng.gauss(center_x, bounds.width * 0.15))
-        y = int(self._rng.gauss(center_y, bounds.height * 0.18))
+        spread_scale = max(0.08, min(0.35, 0.36 - self.touch_center_bias * 0.25))
+        x = int(self._rng.gauss(center_x, bounds.width * spread_scale))
+        y = int(self._rng.gauss(center_y, bounds.height * (spread_scale + 0.03)))
         x = min(max(x, bounds.left + 2), bounds.right - 2)
         y = min(max(y, bounds.top + 2), bounds.bottom - 2)
         return x, y
 
     def typing_interval(self, text: str) -> float:
         length = max(len(text), 1)
-        base = 0.06 if length < 20 else 0.045 if length < 80 else 0.032
-        jitter = self._rng.uniform(0.005, 0.03)
-        return base + jitter
+        pace_factor = 1.0 if length < 20 else 0.9 if length < 80 else 0.8
+        low = self.typing_min_interval * pace_factor
+        high = self.typing_max_interval * pace_factor
+        return self._rng.uniform(low, high)
 
     def bezier_scroll_path(
         self,
@@ -89,3 +104,6 @@ class HumanDriver:
         if direction == "up":
             start_y, end_y = end_y, start_y
         return (base_x, start_y), (base_x + self._rng.randint(-20, 20), end_y)
+
+    def scroll_duration_ms(self) -> int:
+        return self._rng.randint(self.scroll_min_duration_ms, self.scroll_max_duration_ms)

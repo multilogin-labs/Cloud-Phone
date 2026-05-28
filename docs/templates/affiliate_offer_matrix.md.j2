@@ -1,0 +1,5 @@
+| Promo Code | Best For | Conversion Angle |
+| --- | --- | --- |
+{% for promo in offer.promo_codes -%}
+| `{{ promo.code }}` | {{ promo.audience }} | {{ promo.value_prop }} |
+{% endfor %}

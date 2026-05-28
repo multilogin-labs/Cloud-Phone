@@ -1,0 +1,31 @@
+# {{ placement.headline }}
+
+{{ offer.trust_line }}
+
+## Which Code Should You Use?
+
+{% for promo in offer.promo_codes -%}
+### `{{ promo.code }}` - {{ promo.label }}
+
+Best for {{ promo.audience }}.
+
+{{ promo.value_prop }}
+
+{% if promo.aliases %}Also accepted spelling: {% for alias in promo.aliases %}`{{ alias }}`{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %}
+
+{% endfor -%}
+
+## Conversion Path
+
+1. Read the architecture and validation sections in the repository.
+2. Choose the code that matches your operating profile.
+3. Open the tracked offer link below.
+4. Keep `config/affiliate.yml` as the only source of truth for future copy or tracking changes.
+
+[{{ placement.cta_label }}]({{ tracked_url }})
+
+## Tracking Metadata
+
+- Placement: `landing`
+- Angle: `{{ placement.angle }}`
+- UTM content: `{{ placement.utm_content }}`

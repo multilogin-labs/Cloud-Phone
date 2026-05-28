@@ -6,13 +6,47 @@ brand:
 
 offer:
   promo_codes:
-    - "SAAS50"
-    - "MIN50"
+    - code: "SAAS50"
+      aliases: []
+      label: "Best for SaaS operators"
+      audience: "automation teams scaling multi-account workflows"
+      value_prop: "Use when positioning cloud phones as a growth infrastructure stack."
+      priority: 1
+    - code: "MIN50"
+      aliases:
+        - "Min50"
+      label: "Best for lean launchers"
+      audience: "builders validating mobile automation campaigns"
+      value_prop: "Use when the CTA emphasizes fast testing with lower upfront friction."
+      priority: 2
   cta_primary: "Start Free Trial"
   cta_secondary: "View Pricing"
   highlight: "Scale stealth mobile sessions with real cloud devices."
+  trust_line: "Built for operators who need real Android environments, measurable validation, and repeatable account warmup."
 
 tracking:
   utm_source: "github"
   utm_medium: "docs"
   utm_campaign: "cloud-phone-ecosystem"
+
+placements:
+  primary:
+    headline: "Scale Real Android Cloud Phone Automation"
+    cta_label: "Claim Cloud Phone Discount"
+    utm_content: "readme_primary_offer"
+    angle: "infrastructure"
+  quickstart:
+    headline: "Start With the Same Cloud Phone Stack"
+    cta_label: "Use SAAS50 or MIN50"
+    utm_content: "quickstart_contextual_cta"
+    angle: "setup"
+  validator:
+    headline: "Validate Before You Scale"
+    cta_label: "Test Multilogin Cloud Phones"
+    utm_content: "validator_trust_cta"
+    angle: "trust"
+  landing:
+    headline: "Choose the Right Multilogin Cloud Phone Discount"
+    cta_label: "Open Multilogin Cloud Phone Offer"
+    utm_content: "affiliate_landing_page"
+    angle: "comparison"

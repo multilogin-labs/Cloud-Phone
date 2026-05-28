@@ -14,3 +14,7 @@ class ValidationRunner:
         results = [check.run() for check in self.checks]
         report = self.report_builder.build(session_id=session_id, results=results)
         return results, report
+
+    @staticmethod
+    def average_score(results: list[CheckResult]) -> int:
+        return int(sum(result.score for result in results) / max(1, len(results)))

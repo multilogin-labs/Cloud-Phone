@@ -23,9 +23,10 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml jinja2
+      - run: python scripts/affiliate_audit.py
       - run: python scripts/build_docs.py
       - run: |
-          if rg -n "multilogin.com" README.md docs --glob '!config/affiliate.yml' --glob '!docs/templates/*'; then
+          if rg -n "multilogin.com" core flows validator scripts tests --glob '!scripts/build_docs.py'; then
             echo "Hardcoded affiliate links found outside config/templates."
             exit 1
           fi

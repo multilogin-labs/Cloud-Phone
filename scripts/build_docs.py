@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 from urllib.parse import urlencode
@@ -9,48 +10,146 @@ from jinja2 import Template
 ROOT = Path(__file__).resolve().parents[1]
 AFFILIATE_FILE = ROOT / "config" / "affiliate.yml"
 MD_TEMPLATE_FILE = ROOT / "docs" / "templates" / "sponsored_offer_box.md.j2"
+MATRIX_TEMPLATE_FILE = ROOT / "docs" / "templates" / "affiliate_offer_matrix.md.j2"
+LANDING_TEMPLATE_FILE = ROOT / "docs" / "templates" / "affiliate_landing.md.j2"
 README_FILE = ROOT / "README.md"
+AFFILIATE_LANDING_FILE = ROOT / "docs" / "multilogin_cloud_phone_offer.md"
+AFFILIATE_MANIFEST_FILE = ROOT / "docs" / "generated" / "affiliate_links.json"
 
 
-def build_tracked_url(data: dict) -> str:
+def normalize_promo_codes(data: dict) -> dict:
+    normalized = dict(data)
+    offer = dict(normalized["offer"])
+    codes = []
+    for idx, promo in enumerate(offer.get("promo_codes", []), start=1):
+        if isinstance(promo, str):
+            codes.append(
+                {
+                    "code": promo,
+                    "aliases": [],
+                    "label": "Recommended discount",
+                    "audience": "cloud phone operators",
+                    "value_prop": "Use this code when starting a new Multilogin Cloud Phone account.",
+                    "priority": idx,
+                }
+            )
+        else:
+            normalized_promo = dict(promo)
+            normalized_promo.setdefault("aliases", [])
+            codes.append(normalized_promo)
+    offer["promo_codes"] = sorted(codes, key=lambda item: item.get("priority", 999))
+    normalized["offer"] = offer
+    return normalized
+
+
+def build_tracked_url(data: dict, placement_key: str = "primary") -> str:
     base = data["brand"]["official_url"]
-    query = urlencode(data.get("tracking", {}))
+    tracking = dict(data.get("tracking", {}))
+    placement = data.get("placements", {}).get(placement_key, {})
+    if placement.get("utm_content"):
+        tracking["utm_content"] = placement["utm_content"]
+    query = urlencode(tracking)
     return f"{base}?{query}" if query else base
 
 
-def render_offer_block(data: dict) -> str:
+def render_offer_block(data: dict, placement_key: str = "primary") -> str:
+    data = normalize_promo_codes(data)
     template = Template(MD_TEMPLATE_FILE.read_text(encoding="utf-8"))
+    placement = data.get("placements", {}).get(placement_key, data.get("placements", {}).get("primary", {}))
     return template.render(
         brand=data["brand"],
         offer=data["offer"],
-        tracked_url=build_tracked_url(data),
+        placement=placement,
+        tracked_url=build_tracked_url(data, placement_key=placement_key),
     )
 
 
-def inject_offer(readme_text: str, offer_block: str) -> str:
+def render_offer_matrix(data: dict) -> str:
+    data = normalize_promo_codes(data)
+    template = Template(MATRIX_TEMPLATE_FILE.read_text(encoding="utf-8"))
+    return template.render(offer=data["offer"])
+
+
+def render_affiliate_landing(data: dict) -> str:
+    data = normalize_promo_codes(data)
+    placement_key = "landing"
+    placement = data.get("placements", {}).get(placement_key, data.get("placements", {}).get("primary", {}))
+    template = Template(LANDING_TEMPLATE_FILE.read_text(encoding="utf-8"))
+    return template.render(
+        brand=data["brand"],
+        offer=data["offer"],
+        placement=placement,
+        tracked_url=build_tracked_url(data, placement_key=placement_key),
+    )
+
+
+def build_affiliate_manifest(data: dict) -> dict:
+    data = normalize_promo_codes(data)
+    placements = data.get("placements", {})
+    return {
+        "brand": data["brand"]["name"],
+        "product": data["brand"]["product"],
+        "promo_codes": [
+            {
+                "code": promo["code"],
+                "aliases": promo.get("aliases", []),
+                "label": promo["label"],
+                "audience": promo["audience"],
+                "priority": promo.get("priority", 999),
+            }
+            for promo in data["offer"]["promo_codes"]
+        ],
+        "placements": [
+            {
+                "key": key,
+                "headline": placement["headline"],
+                "angle": placement.get("angle", ""),
+                "cta_label": placement["cta_label"],
+                "utm_content": placement["utm_content"],
+                "tracked_url": build_tracked_url(data, placement_key=key),
+            }
+            for key, placement in sorted(placements.items())
+        ],
+    }
+
+
+def inject_named_block(readme_text: str, marker_name: str, block: str) -> str:
     pattern = re.compile(
-        r"<!-- SPONSORED_OFFER:PRIMARY:START -->.*?<!-- SPONSORED_OFFER:PRIMARY:END -->",
+        rf"<!-- {marker_name}:START -->.*?<!-- {marker_name}:END -->",
         flags=re.DOTALL,
     )
     replacement = (
-        "<!-- SPONSORED_OFFER:PRIMARY:START -->\n"
+        f"<!-- {marker_name}:START -->\n"
         "<!-- Generated by scripts/build_docs.py -->\n"
-        f"{offer_block}\n"
-        "<!-- SPONSORED_OFFER:PRIMARY:END -->"
+        f"{block}\n"
+        f"<!-- {marker_name}:END -->"
     )
     updated, count = pattern.subn(replacement, readme_text, count=1)
     if count != 1:
-        raise ValueError("Sponsored marker block not found in README.")
+        raise ValueError(f"Generated marker block not found in README: {marker_name}")
     return updated
 
 
+def inject_offer(readme_text: str, offer_block: str) -> str:
+    return inject_named_block(readme_text, "SPONSORED_OFFER:PRIMARY", offer_block)
+
+
 def main() -> None:
-    data = yaml.safe_load(AFFILIATE_FILE.read_text(encoding="utf-8"))
-    block = render_offer_block(data)
+    data = normalize_promo_codes(yaml.safe_load(AFFILIATE_FILE.read_text(encoding="utf-8")))
     existing = README_FILE.read_text(encoding="utf-8")
-    updated = inject_offer(existing, block)
+    updated = existing
+    updated = inject_named_block(updated, "SPONSORED_OFFER:PRIMARY", render_offer_block(data, "primary"))
+    updated = inject_named_block(updated, "SPONSORED_OFFER:QUICKSTART", render_offer_block(data, "quickstart"))
+    updated = inject_named_block(updated, "SPONSORED_OFFER:VALIDATOR", render_offer_block(data, "validator"))
+    updated = inject_named_block(updated, "AFFILIATE_OFFER_MATRIX", render_offer_matrix(data))
     README_FILE.write_text(updated, encoding="utf-8")
-    print("Docs build complete: sponsored offer injected.")
+    AFFILIATE_LANDING_FILE.write_text(render_affiliate_landing(data), encoding="utf-8")
+    AFFILIATE_MANIFEST_FILE.parent.mkdir(parents=True, exist_ok=True)
+    AFFILIATE_MANIFEST_FILE.write_text(
+        json.dumps(build_affiliate_manifest(data), ensure_ascii=True, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print("Docs build complete: affiliate CRO placements injected.")
 
 
 if __name__ == "__main__":

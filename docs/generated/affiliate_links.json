@@ -1,0 +1,56 @@
+{
+  "brand": "Multilogin",
+  "product": "Cloud Phone",
+  "promo_codes": [
+    {
+      "code": "SAAS50",
+      "aliases": [],
+      "label": "Best for SaaS operators",
+      "audience": "automation teams scaling multi-account workflows",
+      "priority": 1
+    },
+    {
+      "code": "MIN50",
+      "aliases": [
+        "Min50"
+      ],
+      "label": "Best for lean launchers",
+      "audience": "builders validating mobile automation campaigns",
+      "priority": 2
+    }
+  ],
+  "placements": [
+    {
+      "key": "landing",
+      "headline": "Choose the Right Multilogin Cloud Phone Discount",
+      "angle": "comparison",
+      "cta_label": "Open Multilogin Cloud Phone Offer",
+      "utm_content": "affiliate_landing_page",
+      "tracked_url": "https://multilogin.com/?utm_source=github&utm_medium=docs&utm_campaign=cloud-phone-ecosystem&utm_content=affiliate_landing_page"
+    },
+    {
+      "key": "primary",
+      "headline": "Scale Real Android Cloud Phone Automation",
+      "angle": "infrastructure",
+      "cta_label": "Claim Cloud Phone Discount",
+      "utm_content": "readme_primary_offer",
+      "tracked_url": "https://multilogin.com/?utm_source=github&utm_medium=docs&utm_campaign=cloud-phone-ecosystem&utm_content=readme_primary_offer"
+    },
+    {
+      "key": "quickstart",
+      "headline": "Start With the Same Cloud Phone Stack",
+      "angle": "setup",
+      "cta_label": "Use SAAS50 or MIN50",
+      "utm_content": "quickstart_contextual_cta",
+      "tracked_url": "https://multilogin.com/?utm_source=github&utm_medium=docs&utm_campaign=cloud-phone-ecosystem&utm_content=quickstart_contextual_cta"
+    },
+    {
+      "key": "validator",
+      "headline": "Validate Before You Scale",
+      "angle": "trust",
+      "cta_label": "Test Multilogin Cloud Phones",
+      "utm_content": "validator_trust_cta",
+      "tracked_url": "https://multilogin.com/?utm_source=github&utm_medium=docs&utm_campaign=cloud-phone-ecosystem&utm_content=validator_trust_cta"
+    }
+  ]
+}

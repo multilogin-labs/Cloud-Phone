@@ -23,6 +23,7 @@ packages = [
   "core.telemetry",
   "core.adapters",
   "core.adapters.mailbox",
+  "core.policy",
   "validator",
   "validator.checks",
   "validator.report",

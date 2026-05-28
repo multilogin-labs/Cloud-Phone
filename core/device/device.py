@@ -1,4 +1,3 @@
-import random
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -48,7 +47,7 @@ class Device:
     def scroll_feed(self, direction: str = "down", total_ms: int | None = None) -> None:
         viewport = self.driver.get_viewport()
         start, end = self.human.feed_scroll_anchors(viewport=viewport, direction=direction)
-        ms = total_ms if total_ms is not None else random.randint(900, 1500)
+        ms = total_ms if total_ms is not None else self.human.scroll_duration_ms()
         self.scroll(start=start, end=end, total_ms=ms)
 
     @staticmethod

@@ -1,7 +1,12 @@
 > [!TIP]
-> **Sponsored Offer - {{ brand.name }} {{ brand.product }}**
+> **{{ placement.headline }}**
 >
 > {{ offer.highlight }}
+> {{ offer.trust_line }}
 >
-> - Promo Codes: {% for code in offer.promo_codes %}`{{ code }}`{% if not loop.last %}, {% endif %}{% endfor %}
-> - CTA: [{{ offer.cta_primary }}]({{ tracked_url }})
+> **Promo Codes**
+> {% for promo in offer.promo_codes %}
+> - `{{ promo.code }}` - {{ promo.label }}: {{ promo.value_prop }}
+> {% endfor %}
+>
+> [{{ placement.cta_label }}]({{ tracked_url }})
