@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-05-28T04:10:59.543531+00:00",
+  "profiles": {
+    "conservative": {
+      "avg_score": 91,
+      "min_score": 91,
+      "max_score": 91,
+      "sessions": 3
+    },
+    "balanced": {
+      "avg_score": 91,
+      "min_score": 91,
+      "max_score": 91,
+      "sessions": 3
+    },
+    "aggressive": {
+      "avg_score": 91,
+      "min_score": 91,
+      "max_score": 91,
+      "sessions": 3
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stealth Report - nightly_aggressive_1</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; margin: 2rem; color: #0f172a; }
+    .hero { border: 1px solid #cbd5e1; border-radius: 12px; padding: 1rem; }
+    .badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; background: #dbeafe; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #e2e8f0; padding: .5rem; text-align: left; }
+    th { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <h1>Cloud Phone Stealth Report</h1>
+    <p><strong>Session:</strong> nightly_aggressive_1</p>
+    <p><strong>Generated:</strong> 2026-05-28T04:10:59.542996+00:00</p>
+    <p><strong>Outcome:</strong> <span class="badge">PASS</span> | <strong>Average score:</strong> 91/100 | <strong>Risk:</strong> LOW</p>
+  </section>
+  <section aria-label="Validation matrix">
+    <h2>Validation Matrix</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Category</th><th>Status</th><th>Score</th><th>Details</th></tr></thead>
+      <tbody><tr><td>pixelscan</td><td>browser_fingerprint</td><td>PASS</td><td>93</td><td>Mobile browser fingerprint aligns with expected cloud-phone entropy envelope.</td></tr>
+<tr><td>safetynet</td><td>attestation</td><td>PASS</td><td>89</td><td>SafetyNet compatibility passes baseline integrity gate for automation sessions.</td></tr>
+<tr><td>device_integrity</td><td>device_cohesion</td><td>PASS</td><td>91</td><td>No high-risk device mismatch signals detected (build, locale, timezone, sensor cohesion).</td></tr></tbody>
+    </table>
+  </section>
+  <section aria-label="Recommendations">
+    <h2>Recommendations</h2>
+    <ul><li>Maintain current behavior profile and session jitter strategy.</li><li>Rotate warmup templates every 24 hours to preserve entropy.</li></ul>
+  </section>
+</body>
+</html>
